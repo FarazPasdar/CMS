@@ -85,13 +85,13 @@ const slicedProductsContainer = document.querySelector("#sliced-products-contain
 const slicedUsersContainer = document.querySelector("#sliced-users-container");
 const productsNumberElems = document.querySelectorAll(".products-data");
 const usersNumberElems = document.querySelectorAll(".users-data");
+const createProductBtn = document.querySelector("#create-product");
+const createUsertBtn = document.querySelector("#create-user");
 const modalScreen = document.querySelector(".modal-screen");
 const modal = document.querySelector(".modal");
 const toast = document.querySelector(".toast");
 const paginationElem = document.querySelector(".pagination");
 const toggleThemeBtn = document.querySelector(".theme-button");
-const createProductBtn = document.querySelector("#create-product");
-const createUsertBtn = document.querySelector("#create-user");
 
 function toggleSidebarWidth() {
    sidebar.classList.toggle("open");
@@ -155,11 +155,11 @@ function showProducts(products, container) {
                 <p class="product-price">${product.price.toLocaleString()}</p>
                 <p class="product-shortName">${product.slug}</p>
                 <div class="product-manage">
-                  <button class="edit-btn" onclick="showModal('edit-product', ${product.id})">
+                  <button class="edit-btn" onclick="setupModal('edit-product', ${product.id})">
                     <!-- Edit icon -->
                     <i class="fas fa-edit"></i>
                   </button>
-                  <button class="remove-btn" onclick="showModal('delete-product', ${product.id})">
+                  <button class="remove-btn" onclick="setupModal('delete-product', ${product.id})">
                     <!-- Delete fas icon -->
                     <i class="fas fa-trash-alt"></i>
                   </button>
@@ -182,11 +182,11 @@ function showUsers() {
               <p class="user-email">${user.email}</p>
               <p class="user-password">********</p>
               <div class="product-manage">
-                <button class="edit-btn" onclick="showModal('edit-user', ${user.id})">
+                <button class="edit-btn" onclick="setupModal('edit-user', ${user.id})">
                   <!-- Edit icon -->
                   <i class="fas fa-edit"></i>
                 </button>
-                <button class="remove-btn" onclick="showModal('delete-user', ${user.id})">
+                <button class="remove-btn" onclick="setupModal('delete-user', ${user.id})">
                   <!-- Ban icon -->
                   <i class="fas fa-ban"></i>
                 </button>
@@ -203,156 +203,161 @@ function countItemsNumbers(countElems, items) {
    });
 }
 
-// function showModal(operation, itemId) {
-//    modalScreen.classList.remove("hidden");
+function showModal() {
+   modalScreen.classList.remove("hidden");
+}
 
-//    if (operation === "edit-product") {
-//       modal.innerHTML = `
-//       <header class="modal-header">
-//          <h3>ویرایش محصول</h3>
-//          <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//          </button>
-//       </header>
-//       <main class="modal-content">
-//          <input type="text" class="modal-input" placeholder="عنوان محصول را وارد نمائید ..." id="product-title" />
-//          <input type="number" class="modal-input" placeholder="قیمت محصول را وارد نمائید ..." id="product-price" />
-//          <input type="text" class="modal-input" placeholder="عنوان کوتاه محصول را وارد نمائید ..." id="product-shortName" />
-//       </main>
-//       <footer class="modal-footer">
-//          <button class="cancel" onclick="hideModal()">انصراف</button>
-//          <button class="submit" onclick="editItem('Products')">تائید</button>
-//       </footer>
-//       `;
-//       const productTitleInput = document.querySelector("#product-title");
-//       const productPriceInput = document.querySelector("#product-price");
-//       const productSlugInput = document.querySelector("#product-shortName");
+function hideModal() {
+   modalScreen.classList.add("hidden");
+}
 
-//       selectedProductObj = products.find(function (product) {
-//          return product.id === itemId;
-//       });
+function setupModal(operation, itemId) {
+   showModal();
 
-//       if (selectedProductObj) {
-//          productTitleInput.value = selectedProductObj.title;
-//          productPriceInput.value = selectedProductObj.price;
-//          productSlugInput.value = selectedProductObj.slug;
-//       } else {
-//          hideModal();
-//       }
-//    } else if (operation === "edit-user") {
-//       modal.innerHTML = `
-//       <i class="ui-border top red"></i>
-//       <i class="ui-border bottom red"></i>
-//      <header class="modal-header">
-//          <h3>ویرایش اطلاعات کاربر</h3>
-//          <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//          </button>
-//       </header>
-//       <main class="modal-content">
-//          <input type="text" class="modal-input" placeholder="نام و نام خانوادگی را وارد نمائید ..." id="user-fullName" />
-//          <input type="text" class="modal-input" id="user-username" placeholder="نام کاربری را وارد نمائید ..." />
-//          <input type="email" class="modal-input" id="user-email" placeholder="ایمیل را وارد نمائید ..." />
-//       </main>
-//       <footer class="modal-footer">
-//          <button class="cancel" onclick="hideModal()">انصراف</button>
-//          <button class="submit" onclick="editItem('Users')">تائید</button>
-//       </footer>
-//       `;
+   if (operation === "edit-product") {
+      modal.innerHTML = `
+      <header class="modal-header">
+        <h3>ویرایش محصول</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <input type="text" class="modal-input" placeholder="عنوان محصول را وارد نمائید ..." id="product-title" />
+        <input type="number" class="modal-input" placeholder="قیمت محصول را وارد نمائید ..." id="product-price" />
+        <input type="text" class="modal-input" placeholder="عنوان کوتاه محصول را وارد نمائید ..." id="product-shortName" />
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="editItem('Products')">تائید</button>
+      </footer>
+    `;
 
-//       const userFullnameInput = document.querySelector("#user-fullName");
-//       const userUserNameInput = document.querySelector("#user-username");
-//       const userEmailInput = document.querySelector("#user-email");
+      const productTitleInput = document.querySelector("#product-title");
+      const productPriceInput = document.querySelector("#product-price");
+      const productSlugInput = document.querySelector("#product-shortName");
 
-//       selectedUserObj = usersToLocalStorage.find(function (user) {
-//          return user.id === itemId;
-//       });
+      selectedProductObj = products.find(function (product) {
+         return product.id === itemId;
+      });
 
-//       if (selectedUserObj) {
-//          userFullnameInput.value = selectedUserObj.name;
-//          userUserNameInput.value = selectedUserObj.username;
-//          userEmailInput.value = selectedUserObj.email;
-//       } else {
-//          hideModal();
-//       }
-//    } else if (operation === "delete-product") {
-//       modal.innerHTML = `
-//         <i class="ui-border top red"></i>
-//         <i class="ui-border bottom red"></i>
-//         <header class="modal-header">
-//           <h3>حذف محصول</h3>
-//           <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//           </button>
-//         </header>
-//         <main class="modal-content">
-//           <p class="remove-text">آیا از حذف این محصول اطمینان دارید؟</p>
-//         </main>
-//         <footer class="modal-footer">
-//           <button class="cancel" onclick="hideModal()">انصراف</button>
-//           <button class="submit" onclick="removeItem(${itemId}, products)">تائید</button>
-//         </footer>
-//       `;
-//    } else if (operation === "delete-user") {
-//       modal.innerHTML = `
-//       <i class="ui-border top red"></i>
-//         <i class="ui-border bottom red"></i>
-//         <header class="modal-header">
-//           <h3>اخراج کاربر</h3>
-//           <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//           </button>
-//         </header>
-//         <main class="modal-content">
-//           <p class="remove-text">آیا از اخراج(بن) کردن این کاربر اطمینان دارید؟</p>
-//         </main>
-//         <footer class="modal-footer">
-//           <button class="cancel" onclick="hideModal()">انصراف</button>
-//           <button class="submit" onclick="removeItem(${itemId}, usersToLocalStorage)">تائید</button>
-//         </footer>
-//       `;
-//    } else if (operation === "create-product") {
-//       modal.innerHTML = `
-//       <header class="modal-header">
-//          <h3>ایجاد محصول</h3>
-//          <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//          </button>
-//       </header>
-//       <main class="modal-content">
-//          <input type="text" class="modal-input" placeholder="عنوان محصول را وارد نمائید ..." id="product-title" />
-//          <input type="number" class="modal-input" placeholder="قیمت محصول را وارد نمائید ..." id="product-price" />
-//          <input type="text" class="modal-input" placeholder="عنوان کوتاه محصول را وارد نمائید ..." id="product-shortName" />
-//       </main>
-//       <footer class="modal-footer">
-//          <button class="cancel" onclick="hideModal()">انصراف</button>
-//          <button class="submit" onclick="createProduct()">تائید</button>
-//       </footer>
-//       `;
-//    } else if (operation === "create-user") {
-//       modal.innerHTML = `
-//       <header class="modal-header">
-//          <h3>ایجاد کاربر جدید</h3>
-//          <button class="close-modal" onclick="hideModal()">
-//             <i class="fas fa-times"></i>
-//          </button>
-//       </header>
-//       <main class="modal-content">
-//          <input type="text" class="modal-input" placeholder="نام و نام خانوادگی را وارد نمائید ..." id="user-fullName" />
-//          <input type="text" class="modal-input" id="user-username" placeholder="نام کاربری را وارد نمائید ..." />
-//          <input type="email" class="modal-input" id="user-email" placeholder="ایمیل را وارد نمائید ..." />
-//       </main>
-//       <footer class="modal-footer">
-//          <button class="cancel" onclick="hideModal()">انصراف</button>
-//          <button class="submit" onclick="createUser()">تائید</button>
-//       </footer>
-//       `;
-//    }
-// }
+      if (selectedProductObj) {
+         productTitleInput.value = selectedProductObj.title;
+         productPriceInput.value = selectedProductObj.price;
+         productSlugInput.value = selectedProductObj.slug;
+      } else {
+         hideModal();
+      }
+   } else if (operation === "edit-user") {
+      modal.innerHTML = `
+      <i class="ui-border top red"></i>
+      <i class="ui-border bottom red"></i>
+      <header class="modal-header">
+        <h3>ویرایش اطلاعات کاربر</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <input type="text" class="modal-input" placeholder="نام و نام خانوادگی را وارد نمائید ..." id="user-fullName" />
+        <input type="text" class="modal-input" id="user-username" placeholder="نام کاربری را وارد نمائید ..." />
+        <input type="email" class="modal-input" id="user-email" placeholder="ایمیل را وارد نمائید ..." />
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="editItem('Users')">تائید</button>
+      </footer>
+    `;
 
-// function hideModal() {
-//    modalScreen.classList.add("hidden");
-// }
+      const userFullnameInput = document.querySelector("#user-fullName");
+      const userUserNameInput = document.querySelector("#user-username");
+      const userEmailInput = document.querySelector("#user-email");
+
+      selectedUserObj = usersToLocalStorage.find(function (user) {
+         return user.id === itemId;
+      });
+
+      if (selectedUserObj) {
+         userFullnameInput.value = selectedUserObj.name;
+         userUserNameInput.value = selectedUserObj.username;
+         userEmailInput.value = selectedUserObj.email;
+      } else {
+         hideModal();
+      }
+   } else if (operation === "delete-product") {
+      modal.innerHTML = `
+      <i class="ui-border top red"></i>
+      <i class="ui-border bottom red"></i>
+      <header class="modal-header">
+        <h3>حذف محصول</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <p class="remove-text">آیا از حذف این محصول اطمینان دارید؟</p>
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="removeItem(${itemId}, products)">تائید</button>
+      </footer>
+    `;
+   } else if (operation === "delete-user") {
+      modal.innerHTML = `
+      <i class="ui-border top red"></i>
+      <i class="ui-border bottom red"></i>
+      <header class="modal-header">
+        <h3>اخراج کاربر</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <p class="remove-text">آیا از اخراج(بن) کردن این کاربر اطمینان دارید؟</p>
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="removeItem(${itemId}, usersToLocalStorage)">تائید</button>
+      </footer>
+    `;
+   } else if (operation === "create-product") {
+      modal.innerHTML = `
+      <header class="modal-header">
+        <h3>ایجاد محصول</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <input type="text" class="modal-input" placeholder="عنوان محصول را وارد نمائید ..." id="product-title" />
+        <input type="number" class="modal-input" placeholder="قیمت محصول را وارد نمائید ..." id="product-price" />
+        <input type="text" class="modal-input" placeholder="عنوان کوتاه محصول را وارد نمائید ..." id="product-shortName" />
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="createProduct()">تائید</button>
+      </footer>
+    `;
+   } else if (operation === "create-user") {
+      modal.innerHTML = `
+      <header class="modal-header">
+        <h3>ایجاد کاربر جدید</h3>
+        <button class="close-modal" onclick="hideModal()">
+          <i class="fas fa-times"></i>
+        </button>
+      </header>
+      <main class="modal-content">
+        <input type="text" class="modal-input" placeholder="نام و نام خانوادگی را وارد نمائید ..." id="user-fullName" />
+        <input type="text" class="modal-input" id="user-username" placeholder="نام کاربری را وارد نمائید ..." />
+        <input type="email" class="modal-input" id="user-email" placeholder="ایمیل را وارد نمائید ..." />
+      </main>
+      <footer class="modal-footer">
+        <button class="cancel" onclick="hideModal()">انصراف</button>
+        <button class="submit" onclick="createUser()">تائید</button>
+      </footer>
+    `;
+   }
+}
 
 // function editItem(items) {
 //    if (items === "Products") {
@@ -627,6 +632,18 @@ if (slicedUsersContainer) {
    // makePagintion(usersToLocalStorage);
 }
 
+if (createProductBtn) {
+   createProductBtn.addEventListener("click", function () {
+      setupModal("create-product");
+   });
+}
+
+if (createUsertBtn) {
+   createUsertBtn.addEventListener("click", function () {
+      setupModal("create-user");
+   });
+}
+
 // if (usersNumberElem) {
 //    countItemsNumbers(usersNumberElem, usersToLocalStorage);
 // }
@@ -639,18 +656,6 @@ if (slicedUsersContainer) {
 
 // if (toggleThemeBtn) {
 //    toggleThemeBtn.addEventListener("click", themeHandler);
-// }
-
-// if (createProductBtn) {
-//    createProductBtn.addEventListener("click", function () {
-//       showModal("create-product");
-//    });
-// }
-
-// if (createUsertBtn) {
-//    createUsertBtn.addEventListener("click", function () {
-//       showModal("create-user");
-//    });
 // }
 
 // saveInfoInLocalStorage("Users", usersToLocalStorage);
