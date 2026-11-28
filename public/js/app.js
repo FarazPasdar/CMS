@@ -72,7 +72,6 @@ let lastIndex = firstIndex + itemsPerPageNumber;
 let slicedProducts = products.slice(firstIndex, lastIndex);
 let slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
 
-
 let selectedProductObj;
 let selectedUserObj;
 
@@ -85,7 +84,7 @@ const lastProductsContainer = document.querySelector("#last-products-container")
 const slicedProductsContainer = document.querySelector("#sliced-products-container");
 const slicedUsersContainer = document.querySelector("#sliced-users-container");
 const productsNumberElems = document.querySelectorAll(".products-data");
-const usersNumberElem = document.querySelector(".users-data");
+const usersNumberElems = document.querySelectorAll(".users-data");
 const modalScreen = document.querySelector(".modal-screen");
 const modal = document.querySelector(".modal");
 const toast = document.querySelector(".toast");
@@ -198,9 +197,11 @@ function showUsers() {
    });
 }
 
-// function countItemsNumbers(countElem, items) {
-//    countElem.innerHTML = items.length;
-// }
+function countItemsNumbers(countElems, items) {
+   countElems.forEach(function (countElem) {
+      countElem.textContent = items.length;
+   });
+}
 
 // function showModal(operation, itemId) {
 //    modalScreen.classList.remove("hidden");
@@ -600,31 +601,29 @@ function showUsers() {
 //    hideModal();
 // }
 
-
-
-
 if (toggleSidebarBtn) {
    toggleSidebarBtn.addEventListener("click", toggleSidebarWidth);
 }
 
 if (lastUsersContainer) {
    showLastUsers();
+   countItemsNumbers(usersNumberElems, usersToLocalStorage);
 }
 
 if (lastProductsContainer) {
    showProducts(lastProducts, lastProductsContainer);
-   // productsNumberElems.forEach(function (productsNumberElem) {
-   //    countItemsNumbers(productsNumberElem, products);
-   // });
+   countItemsNumbers(productsNumberElems, products);
 }
 
 if (slicedProductsContainer) {
    showProducts(slicedProducts, slicedProductsContainer);
+   countItemsNumbers(productsNumberElems, products);
    // makePagintion(products);
 }
 
 if (slicedUsersContainer) {
    showUsers();
+   countItemsNumbers(usersNumberElems, usersToLocalStorage);
    // makePagintion(usersToLocalStorage);
 }
 
