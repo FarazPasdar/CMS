@@ -212,8 +212,6 @@ function hideModal() {
 }
 
 function setupModal(operation, itemId) {
-   showModal();
-
    if (operation === "edit-product") {
       modal.innerHTML = `
       <header class="modal-header">
@@ -231,23 +229,23 @@ function setupModal(operation, itemId) {
         <button class="cancel" onclick="hideModal()">انصراف</button>
         <button class="submit" onclick="editItem('Products')">تائید</button>
       </footer>
-    `;
-
-      const productTitleInput = document.querySelector("#product-title");
-      const productPriceInput = document.querySelector("#product-price");
-      const productSlugInput = document.querySelector("#product-shortName");
+      `;
 
       selectedProductObj = products.find(function (product) {
          return product.id === itemId;
       });
 
-      if (selectedProductObj) {
-         productTitleInput.value = selectedProductObj.title;
-         productPriceInput.value = selectedProductObj.price;
-         productSlugInput.value = selectedProductObj.slug;
-      } else {
-         hideModal();
+      if (!selectedProductObj) {
+         return;
       }
+
+      const productTitleInput = document.querySelector("#product-title");
+      const productPriceInput = document.querySelector("#product-price");
+      const productSlugInput = document.querySelector("#product-shortName");
+
+      productTitleInput.value = selectedProductObj.title;
+      productPriceInput.value = selectedProductObj.price;
+      productSlugInput.value = selectedProductObj.slug;
    } else if (operation === "edit-user") {
       modal.innerHTML = `
       <i class="ui-border top red"></i>
@@ -269,21 +267,21 @@ function setupModal(operation, itemId) {
       </footer>
     `;
 
-      const userFullnameInput = document.querySelector("#user-fullName");
-      const userUserNameInput = document.querySelector("#user-username");
-      const userEmailInput = document.querySelector("#user-email");
-
       selectedUserObj = usersToLocalStorage.find(function (user) {
          return user.id === itemId;
       });
 
-      if (selectedUserObj) {
-         userFullnameInput.value = selectedUserObj.name;
-         userUserNameInput.value = selectedUserObj.username;
-         userEmailInput.value = selectedUserObj.email;
-      } else {
-         hideModal();
+      if (!selectedUserObj) {
+         return;
       }
+
+      const userFullnameInput = document.querySelector("#user-fullName");
+      const userUserNameInput = document.querySelector("#user-username");
+      const userEmailInput = document.querySelector("#user-email");
+
+      userFullnameInput.value = selectedUserObj.name;
+      userUserNameInput.value = selectedUserObj.username;
+      userEmailInput.value = selectedUserObj.email;
    } else if (operation === "delete-product") {
       modal.innerHTML = `
       <i class="ui-border top red"></i>
@@ -301,7 +299,7 @@ function setupModal(operation, itemId) {
         <button class="cancel" onclick="hideModal()">انصراف</button>
         <button class="submit" onclick="removeItem(${itemId}, products)">تائید</button>
       </footer>
-    `;
+      `;
    } else if (operation === "delete-user") {
       modal.innerHTML = `
       <i class="ui-border top red"></i>
@@ -356,7 +354,10 @@ function setupModal(operation, itemId) {
         <button class="submit" onclick="createUser()">تائید</button>
       </footer>
     `;
+   } else {
+      return;
    }
+   showModal();
 }
 
 // function editItem(items) {
