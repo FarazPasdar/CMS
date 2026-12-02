@@ -360,58 +360,59 @@ function setupModal(operation, itemId) {
    showModal();
 }
 
-// function editItem(items) {
-//    if (items === "Products") {
-//       if (selectedProductObj) {
-//          const productTitleInput = document.querySelector("#product-title");
-//          const productPriceInput = document.querySelector("#product-price");
-//          const productSlugInput = document.querySelector("#product-shortName");
+function editItem(items) {
+   if (items === "Products") {
+      if (!selectedProductObj) {
+         return;
+      }
 
-//          selectedProductObj.title = productTitleInput.value;
-//          selectedProductObj.price = +productPriceInput.value;
-//          selectedProductObj.slug = productSlugInput.value;
+      const productTitleInput = document.querySelector("#product-title");
+      const productPriceInput = document.querySelector("#product-price");
+      const productSlugInput = document.querySelector("#product-shortName");
 
-//          saveInfoInLocalStorage("Products", products);
+      selectedProductObj.title = productTitleInput.value;
+      selectedProductObj.price = +productPriceInput.value;
+      selectedProductObj.slug = productSlugInput.value;
 
-//          if (firstProductsContainer) {
-//             showProducts(firstProducts, firstProductsContainer);
-//          }
-//          if (slicedProductsContainer) {
-//             showProducts(slicedProducts, slicedProductsContainer);
-//          }
+      saveInfoInLocalStorage("Products", products);
 
-//          hideModal();
-//          showToast("ویرایش", "success");
-//       } else {
-//          showToast("ویرایش", "failed");
-//       }
-//    } else if (items === "Users") {
-//       if (selectedUserObj) {
-//          const userFullnameInput = document.querySelector("#user-fullName");
-//          const userUserNameInput = document.querySelector("#user-username");
-//          const userEmailInput = document.querySelector("#user-email");
+      if (lastProductsContainer) {
+         showProducts(lastProducts, lastProductsContainer);
+      }
 
-//          selectedUserObj.name = userFullnameInput.value;
-//          selectedUserObj.username = userUserNameInput.value;
-//          selectedUserObj.email = userEmailInput.value;
+      if (slicedProductsContainer) {
+         showProducts(slicedProducts, slicedProductsContainer);
+      }
 
-//          saveInfoInLocalStorage("Users", usersToLocalStorage);
+      hideModal();
+   } else if (items === "Users") {
+      if (!selectedUserObj) {
+         return;
+      }
 
-//          if (lastUsersContainer) {
-//             showLastUsers();
-//          }
+      const userFullnameInput = document.querySelector("#user-fullName");
+      const userUserNameInput = document.querySelector("#user-username");
+      const userEmailInput = document.querySelector("#user-email");
 
-//          if (slicedUsersContainer) {
-//             showSlicedUsers();
-//          }
+      selectedUserObj.name = userFullnameInput.value;
+      selectedUserObj.username = userUserNameInput.value;
+      selectedUserObj.email = userEmailInput.value;
 
-//          showToast("ویرایش", "success");
-//          hideModal();
-//       } else {
-//          showToast("ویرایش", "failed");
-//       }
-//    }
-// }
+      saveInfoInLocalStorage("Users", usersToLocalStorage);
+
+      if (lastUsersContainer) {
+         showLastUsers();
+      }
+
+      if (slicedUsersContainer) {
+         showUsers();
+      }
+
+      hideModal();
+   } else {
+      return;
+   }
+}
 
 // function removeItem(itemId, items) {
 //    const selectedItemIndex = items.findIndex(function (item) {
