@@ -72,6 +72,7 @@ let lastIndex = firstIndex + itemsPerPageNumber;
 let slicedProducts = products.slice(firstIndex, lastIndex);
 let slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
 
+// - Selected Item
 let selectedProductObj;
 let selectedUserObj;
 
@@ -414,54 +415,39 @@ function editItem(items) {
    }
 }
 
-// function removeItem(itemId, items) {
-//    const selectedItemIndex = items.findIndex(function (item) {
-//       return item.id === itemId;
-//    });
+function removeItem(itemId, items) {
+   const selectedItemIndex = items.findIndex(function (item) {
+      return item.id === itemId;
+   });
 
-//    if (selectedItemIndex !== -1) {
-//       items.splice(selectedItemIndex, 1);
+   if (selectedItemIndex === -1) {
+      return;
+   }
 
-//       if (firstProductsContainer || slicedProductsContainer) {
-//          saveInfoInLocalStorage("Products", products);
-//       }
+   items.splice(selectedItemIndex, 1);
 
-//       if (slicedUsersContainer) {
-//          saveInfoInLocalStorage("Users", usersToLocalStorage);
-//          slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
-//          showSlicedUsers();
-//          countItemsNumbers(usersNumberElem, usersToLocalStorage);
-//       }
+   if (lastProductsContainer || slicedProductsContainer) {
+      saveInfoInLocalStorage("Products", products);
+   }
+   if (lastProductsContainer) {
+      lastProducts = products.slice(-5).reverse();
+      showProducts(lastProducts, lastProductsContainer);
+      countItemsNumbers(productsNumberElems, products);
+   }
+   if (slicedProductsContainer) {
+      slicedProducts = products.slice(firstIndex, lastIndex);
+      showProducts(slicedProducts, slicedProductsContainer);
+      countItemsNumbers(productsNumberElems, products);
+   }
+   if (slicedUsersContainer) {
+      saveInfoInLocalStorage("Users", usersToLocalStorage);
+      slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
+      showUsers();
+      countItemsNumbers(usersNumberElems, usersToLocalStorage);
+   }
 
-//       if (firstProductsContainer) {
-//          firstProducts = products.slice(0, 5);
-//          showProducts(firstProducts, firstProductsContainer);
-//          productsNumberElems.forEach(function (productsNumberElem) {
-//             countItemsNumbers(productsNumberElem, products);
-//          });
-//       }
-
-//       if (slicedProductsContainer) {
-//          slicedProducts = products.slice(firstIndex, lastIndex);
-//          showProducts(slicedProducts, slicedProductsContainer);
-//          productsNumberElems.forEach(function (productsNumberElem) {
-//             countItemsNumbers(productsNumberElem, products);
-//          });
-//       }
-
-//       hideModal();
-//       showToast("حذف", "success");
-//       if (slicedProductsContainer) {
-//          makePagintion(products);
-//       }
-//       if (slicedUsersContainer) {
-//          makePagintion(usersToLocalStorage);
-//       }
-//    } else {
-//       hideModal();
-//       showToast("حذف", "failed");
-//    }
-// }
+   hideModal();
+}
 
 // function showToast(action, condition) {
 //    clearInterval(toastInterval);
