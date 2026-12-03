@@ -334,7 +334,7 @@ function setupModal(operation, itemId) {
       </main>
       <footer class="modal-footer">
         <button class="cancel" onclick="hideModal()">انصراف</button>
-        <button class="submit" onclick="createProduct()">تائید</button>
+        <button class="submit" onclick="createItem('Products')">تائید</button>
       </footer>
     `;
    } else if (operation === "create-user") {
@@ -352,7 +352,7 @@ function setupModal(operation, itemId) {
       </main>
       <footer class="modal-footer">
         <button class="cancel" onclick="hideModal()">انصراف</button>
-        <button class="submit" onclick="createUser()">تائید</button>
+        <button class="submit" onclick="createItem('Users')">تائید</button>
       </footer>
     `;
    } else {
@@ -449,6 +449,74 @@ function removeItem(itemId, items) {
    hideModal();
 }
 
+function createItem(type) {
+   if (type === "Products") {
+      const productTitleInput = document.querySelector("#product-title");
+      const productPriceInput = document.querySelector("#product-price");
+      const productSlugInput = document.querySelector("#product-shortName");
+
+      if (!productTitleInput.value.trim()) {
+         return;
+      }
+
+      const newProductObj = {
+         id: Math.floor(Math.random() * 9999),
+         title: productTitleInput.value,
+         price: +productPriceInput.value,
+         slug: productSlugInput.value,
+      };
+      products.push(newProductObj);
+
+      saveInfoInLocalStorage("Products", products);
+
+      if (lastProductsContainer) {
+         lastProducts = products.slice(-5).reverse();
+         showProducts(lastProducts, lastProductsContainer);
+         countItemsNumbers(productsNumberElems, products);
+      }
+      if (slicedProductsContainer) {
+         slicedProducts = products.slice(firstIndex, lastIndex);
+         showProducts(slicedProducts, slicedProductsContainer);
+         countItemsNumbers(productsNumberElems, products);
+      }
+
+      hideModal();
+   } else if (type === "Users") {
+      const userFullNameInput = document.querySelector("#user-fullName");
+      const userUserNameInput = document.querySelector("#user-username");
+      const userEmailInput = document.querySelector("#user-email");
+
+      if (!userFullNameInput.value.trim()) {
+         return;
+      }
+
+      const newUserObj = {
+         id: Math.floor(Math.random() * 9999),
+         name: userFullNameInput.value,
+         username: userUserNameInput.value,
+         email: userEmailInput.value,
+      };
+
+      usersToLocalStorage.push(newUserObj);
+
+      saveInfoInLocalStorage("Users", usersToLocalStorage);
+
+      if (lastUsersContainer) {
+         lastUsers = usersToLocalStorage.slice(-5).reverse();
+         showLastUsers();
+         countItemsNumbers(usersNumberElems, usersToLocalStorage);
+      }
+
+      if (slicedUsersContainer) {
+         slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
+         showUsers();
+         countItemsNumbers(usersNumberElems, usersToLocalStorage);
+      }
+
+      hideModal();
+   }
+}
+
 // function showToast(action, condition) {
 //    clearInterval(toastInterval);
 
@@ -522,76 +590,6 @@ function removeItem(itemId, items) {
 //    document.documentElement.classList.toggle("dark", theme === "dark");
 
 //    saveInfoInLocalStorage("Theme", theme);
-// }
-
-// function createProduct() {
-//    const productTitleInput = document.querySelector("#product-title");
-//    const productPriceInput = document.querySelector("#product-price");
-//    const productSlugInput = document.querySelector("#product-shortName");
-
-//    if (productTitleInput.value.trim()) {
-//       const newProductObj = {
-//          id: Math.floor(Math.random() * 9999),
-//          title: productTitleInput.value,
-//          price: +productPriceInput.value,
-//          slug: productSlugInput.value,
-//       };
-
-//       products.push(newProductObj);
-//       saveInfoInLocalStorage("Products", products);
-//       if (firstProductsContainer) {
-//          firstProducts = products.slice(0, 5);
-//          showProducts(firstProducts, firstProductsContainer);
-//       }
-//       if (slicedProductsContainer) {
-//          page = Math.ceil(products.length / itmesPerPageNumber);
-//          updatePaginationInfo();
-//          showProducts(slicedProducts, slicedProductsContainer);
-//          makePagintion(products);
-//       }
-
-//       productsNumberElems.forEach(function (productsNumberElem) {
-//          countItemsNumbers(productsNumberElem, products);
-//       });
-//       showToast("افزودن محصول", "success");
-//    } else {
-//       showToast("افزودن محصول", "failed");
-//    }
-//    hideModal();
-// }
-
-// function createUser() {
-//    const userFullNameInput = document.querySelector("#user-fullName");
-//    const userUserNameInput = document.querySelector("#user-username");
-//    const userEmailInput = document.querySelector("#user-email");
-
-//    if (userFullNameInput.value.trim()) {
-//       const newUserObj = {
-//          id: Math.floor(Math.random() * 9999),
-//          name: userFullNameInput.value,
-//          username: userUserNameInput.value,
-//          email: userEmailInput.value,
-//       };
-
-//       usersToLocalStorage.push(newUserObj);
-//       saveInfoInLocalStorage("Users", usersToLocalStorage);
-//       if (lastUsersContainer) {
-//          lastUsers = usersToLocalStorage.slice(-5).reverse();
-//          showLastUsers();
-//       }
-//       if (slicedUsersContainer) {
-//          page = Math.ceil(usersToLocalStorage.length / itmesPerPageNumber);
-//          updatePaginationInfo();
-//          showSlicedUsers();
-//          makePagintion(usersToLocalStorage);
-//       }
-
-//       countItemsNumbers(usersNumberElem, usersToLocalStorage);
-//       showToast("افزودن کاربر", "success");
-//    } else {
-//       showToast("افزودن کاربر", "failed");
-//    }
-//    hideModal();
 // }
 
 if (toggleSidebarBtn) {
