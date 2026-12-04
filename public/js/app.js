@@ -364,6 +364,7 @@ function setupModal(operation, itemId) {
 function editItem(items) {
    if (items === "Products") {
       if (!selectedProductObj) {
+         showToast("ویرایش", "failed")
          return;
       }
 
@@ -386,8 +387,10 @@ function editItem(items) {
       }
 
       hideModal();
+      showToast("ویرایش", "success")
    } else if (items === "Users") {
       if (!selectedUserObj) {
+         showToast("ویرایش", "failed")
          return;
       }
 
@@ -410,6 +413,7 @@ function editItem(items) {
       }
 
       hideModal();
+      showToast("ویرایش", "success")
    } else {
       return;
    }
@@ -421,6 +425,7 @@ function removeItem(itemId, items) {
    });
 
    if (selectedItemIndex === -1) {
+      showToast("حذف", "failed")
       return;
    }
 
@@ -447,6 +452,7 @@ function removeItem(itemId, items) {
    }
 
    hideModal();
+   showToast("حذف", "success")
 }
 
 function createItem(type) {
@@ -456,6 +462,8 @@ function createItem(type) {
       const productSlugInput = document.querySelector("#product-shortName");
 
       if (!productTitleInput.value.trim()) {
+         hideModal()
+         showToast("افزودن", "failed")
          return;
       }
 
@@ -481,12 +489,15 @@ function createItem(type) {
       }
 
       hideModal();
+      showToast("افزودن", "success")
    } else if (type === "Users") {
       const userFullNameInput = document.querySelector("#user-fullName");
       const userUserNameInput = document.querySelector("#user-username");
       const userEmailInput = document.querySelector("#user-email");
 
       if (!userFullNameInput.value.trim()) {
+         hideModal()
+         showToast("افزودن", "failed")
          return;
       }
 
@@ -514,6 +525,7 @@ function createItem(type) {
       }
 
       hideModal();
+      showToast("افزودن", "success")
    }
 }
 
