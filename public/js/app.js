@@ -517,39 +517,39 @@ function createItem(type) {
    }
 }
 
-// function showToast(action, condition) {
-//    clearInterval(toastInterval);
+function showToast(action, condition) {
+   clearInterval(toastInterval);
 
-//    const message = condition === "success" ? "با موفقیت انجام شد" : "با شکست مواجه شد";
-//    toast.className = `toast ${condition}`;
-//    toast.innerHTML = `
-//       <i class="ui-border top-0"></i>
-//       <span class="icon-card">
-//          <span class="icon"></span>
-//       </span>
-//       <span class="toast-content">${action} ${message}</span>
-//       <div class="process-bar">
-//          <div class="process"></div>
-//       </div>
-//       `;
+   const message = condition === "success" ? "با موفقیت انجام شد" : "با شکست مواجه شد";
+   toast.className = `toast ${condition}`;
+   toast.innerHTML = `
+      <i class="ui-border top-0"></i>
+      <span class="icon-card">
+         <span class="icon"></span>
+      </span>
+      <span class="toast-content">${action} ${message}</span>
+      <div class="process-bar">
+         <div class="process"></div>
+      </div>
+      `;
 
-//    const processElem = document.querySelector(".process");
-//    let counter = 0;
-//    toastInterval = setInterval(function () {
-//       counter++;
+   const processElem = document.querySelector(".process");
+   let counter = 0;
+   toastInterval = setInterval(function () {
+      counter++;
 
-//       processElem.style.width = `${counter}%`;
+      processElem.style.width = `${counter}%`;
 
-//       if (counter >= 100) {
-//          clearInterval(toastInterval);
-//          hideToast();
-//       }
-//    }, 60);
-// }
+      if (counter >= 100) {
+         clearInterval(toastInterval);
+         hideToast();
+      }
+   }, 60);
+}
 
-// function hideToast() {
-//    toast.classList.add("hidden");
-// }
+function hideToast() {
+   toast.classList.add("hidden");
+}
 
 // function makePagintion(items) {
 //    const pagintionSlidesNumber = Math.ceil(items.length / itmesPerPageNumber);
@@ -629,16 +629,6 @@ if (createUsertBtn) {
       setupModal("create-user");
    });
 }
-
-// if (usersNumberElem) {
-//    countItemsNumbers(usersNumberElem, usersToLocalStorage);
-// }
-
-// productsNumberElems.forEach(function (productsNumberElem) {
-//    if (productsNumberElem) {
-//       countItemsNumbers(productsNumberElem, products);
-//    }
-// });
 
 // if (toggleThemeBtn) {
 //    toggleThemeBtn.addEventListener("click", themeHandler);
