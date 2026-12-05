@@ -364,7 +364,7 @@ function setupModal(operation, itemId) {
 function editItem(items) {
    if (items === "Products") {
       if (!selectedProductObj) {
-         showToast("ویرایش", "failed")
+         showToast("ویرایش", "failed");
          return;
       }
 
@@ -387,10 +387,10 @@ function editItem(items) {
       }
 
       hideModal();
-      showToast("ویرایش", "success")
+      showToast("ویرایش", "success");
    } else if (items === "Users") {
       if (!selectedUserObj) {
-         showToast("ویرایش", "failed")
+         showToast("ویرایش", "failed");
          return;
       }
 
@@ -413,7 +413,7 @@ function editItem(items) {
       }
 
       hideModal();
-      showToast("ویرایش", "success")
+      showToast("ویرایش", "success");
    } else {
       return;
    }
@@ -425,11 +425,17 @@ function removeItem(itemId, items) {
    });
 
    if (selectedItemIndex === -1) {
-      showToast("حذف", "failed")
+      showToast("حذف", "failed");
       return;
    }
 
    items.splice(selectedItemIndex, 1);
+
+   const totalPages = Math.ceil(items.length / itemsPerPageNumber);
+   if (page > totalPages) {
+      page = totalPages;
+   }
+   updatePaginationInfo();
 
    if (lastProductsContainer || slicedProductsContainer) {
       saveInfoInLocalStorage("Products", products);
@@ -443,16 +449,18 @@ function removeItem(itemId, items) {
       slicedProducts = products.slice(firstIndex, lastIndex);
       showProducts(slicedProducts, slicedProductsContainer);
       countItemsNumbers(productsNumberElems, products);
+      makePagintion(products);
    }
    if (slicedUsersContainer) {
       saveInfoInLocalStorage("Users", usersToLocalStorage);
       slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
       showUsers();
       countItemsNumbers(usersNumberElems, usersToLocalStorage);
+      makePagintion(usersToLocalStorage);
    }
 
    hideModal();
-   showToast("حذف", "success")
+   showToast("حذف", "success");
 }
 
 function createItem(type) {
@@ -462,8 +470,8 @@ function createItem(type) {
       const productSlugInput = document.querySelector("#product-shortName");
 
       if (!productTitleInput.value.trim()) {
-         hideModal()
-         showToast("افزودن", "failed")
+         hideModal();
+         showToast("افزودن", "failed");
          return;
       }
 
@@ -486,18 +494,19 @@ function createItem(type) {
          slicedProducts = products.slice(firstIndex, lastIndex);
          showProducts(slicedProducts, slicedProductsContainer);
          countItemsNumbers(productsNumberElems, products);
+         makePagintion(products);
       }
 
       hideModal();
-      showToast("افزودن", "success")
+      showToast("افزودن", "success");
    } else if (type === "Users") {
       const userFullNameInput = document.querySelector("#user-fullName");
       const userUserNameInput = document.querySelector("#user-username");
       const userEmailInput = document.querySelector("#user-email");
 
       if (!userFullNameInput.value.trim()) {
-         hideModal()
-         showToast("افزودن", "failed")
+         hideModal();
+         showToast("افزودن", "failed");
          return;
       }
 
@@ -522,10 +531,11 @@ function createItem(type) {
          slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
          showUsers();
          countItemsNumbers(usersNumberElems, usersToLocalStorage);
+         makePagintion(usersToLocalStorage);
       }
 
       hideModal();
-      showToast("افزودن", "success")
+      showToast("افزودن", "success");
    }
 }
 
@@ -563,38 +573,36 @@ function hideToast() {
    toast.classList.add("hidden");
 }
 
-// function makePagintion(items) {
-//    const pagintionSlidesNumber = Math.ceil(items.length / itmesPerPageNumber);
+function makePagintion(items) {
+   const totalPages = Math.ceil(items.length / itemsPerPageNumber);
 
-//    paginationElem.innerHTML = "";
-//    for (let i = 1; i < pagintionSlidesNumber + 1; i++) {
-//       paginationElem.innerHTML += `<span tabindex="1" class="page ${i === page ? "active" : ""}" onclick="changePage(${i})" >${i}</span>`;
-//    }
-// }
+   paginationElem.innerHTML = "";
+   for (let i = 1; i <= totalPages; i++) {
+      paginationElem.innerHTML += `<span tabindex="1" class="page ${i === page ? "active" : ""}" onclick="changePage(${i})" >${i}</span>`;
+   }
+}
 
-// function changePage(itemId) {
-//    page = itemId;
-//    updatePaginationInfo();
+function changePage(itemId) {
+   page = itemId;
+   updatePaginationInfo();
 
-//    if (slicedProductsContainer) {
-//       showProducts(slicedProducts, slicedProductsContainer);
-//       makePagintion(products);
-//    }
+   if (slicedProductsContainer) {
+      showProducts(slicedProducts, slicedProductsContainer);
+      makePagintion(products);
+   }
 
-//    if (slicedUsersContainer) {
-//       showSlicedUsers();
-//       makePagintion(usersToLocalStorage);
-//    }
-// }
+   if (slicedUsersContainer) {
+      showUsers();
+      makePagintion(usersToLocalStorage);
+   }
+}
 
-// function updatePaginationInfo() {
-//    itmesPerPageNumber = 4;
-//    firstIndex = (page - 1) * itmesPerPageNumber;
-//    lastIndex = firstIndex + itmesPerPageNumber;
-
-//    slicedProducts = products.slice(firstIndex, lastIndex);
-//    slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
-// }
+function updatePaginationInfo() {
+   firstIndex = (page - 1) * itemsPerPageNumber;
+   lastIndex = firstIndex + itemsPerPageNumber;
+   slicedProducts = products.slice(firstIndex, lastIndex);
+   slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
+}
 
 // function themeHandler() {
 //    theme = theme === "dark" ? "light" : "dark";
@@ -621,13 +629,13 @@ if (lastProductsContainer) {
 if (slicedProductsContainer) {
    showProducts(slicedProducts, slicedProductsContainer);
    countItemsNumbers(productsNumberElems, products);
-   // makePagintion(products);
+   makePagintion(products);
 }
 
 if (slicedUsersContainer) {
    showUsers();
    countItemsNumbers(usersNumberElems, usersToLocalStorage);
-   // makePagintion(usersToLocalStorage);
+   makePagintion(usersToLocalStorage);
 }
 
 if (createProductBtn) {
@@ -642,9 +650,9 @@ if (createUsertBtn) {
    });
 }
 
-// if (toggleThemeBtn) {
-//    toggleThemeBtn.addEventListener("click", themeHandler);
-// }
+if (toggleThemeBtn) {
+   toggleThemeBtn.addEventListener("click", themeHandler);
+}
 
 // saveInfoInLocalStorage("Users", usersToLocalStorage);
 // saveInfoInLocalStorage("Products", products);
