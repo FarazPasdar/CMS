@@ -435,7 +435,7 @@ function removeItem(itemId, items) {
 
    items.splice(selectedItemIndex, 1);
 
-   const totalPages = Math.ceil(items.length / itemsPerPageNumber);
+   const totalPages = Math.max(1, Math.ceil(items.length / itemsPerPageNumber));
    if (page > totalPages) {
       page = totalPages;
    }
