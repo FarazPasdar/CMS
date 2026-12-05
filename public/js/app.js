@@ -57,6 +57,7 @@ let theme = "light";
 usersToLocalStorage = getInfoFromLocalStorage("Users", usersToLocalStorage);
 products = getInfoFromLocalStorage("Products", products);
 theme = getInfoFromLocalStorage("Theme", theme);
+document.documentElement.classList.toggle("dark", theme === "dark");
 
 // - Get 5 last items
 let lastUsers = usersToLocalStorage.slice(-5).reverse();
@@ -76,8 +77,10 @@ let slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
 let selectedProductObj;
 let selectedUserObj;
 
+// - Toast Interval
 let toastInterval;
 
+// - Variables
 const toggleSidebarBtn = document.querySelector(".toggle-sidebar");
 const sidebar = document.querySelector(".sidebar");
 const lastUsersContainer = document.querySelector(".latest-users");
@@ -94,6 +97,7 @@ const toast = document.querySelector(".toast");
 const paginationElem = document.querySelector(".pagination");
 const toggleThemeBtn = document.querySelector(".theme-button");
 
+// - Functions
 function toggleSidebarWidth() {
    sidebar.classList.toggle("open");
 }
@@ -604,14 +608,15 @@ function updatePaginationInfo() {
    slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
 }
 
-// function themeHandler() {
-//    theme = theme === "dark" ? "light" : "dark";
+function themeHandler() {
+   theme = theme === "light" ? "dark" : "light";
 
-//    document.documentElement.classList.toggle("dark", theme === "dark");
+   document.documentElement.classList.toggle("dark", theme === "dark");
 
-//    saveInfoInLocalStorage("Theme", theme);
-// }
+   saveInfoInLocalStorage("Theme", theme);
+}
 
+// - Events
 if (toggleSidebarBtn) {
    toggleSidebarBtn.addEventListener("click", toggleSidebarWidth);
 }
@@ -653,7 +658,3 @@ if (createUsertBtn) {
 if (toggleThemeBtn) {
    toggleThemeBtn.addEventListener("click", themeHandler);
 }
-
-// saveInfoInLocalStorage("Users", usersToLocalStorage);
-// saveInfoInLocalStorage("Products", products);
-// saveInfoInLocalStorage("Theme", theme);
