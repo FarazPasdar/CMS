@@ -42,7 +42,7 @@ const data = {
 };
 
 // - Items variables
-let usersToLocalStorage = data.users.map(function (user) {
+let usersToLocalStorage = data.users.map((user) => {
    return {
       id: user.id,
       name: user.name,
@@ -52,6 +52,17 @@ let usersToLocalStorage = data.users.map(function (user) {
 });
 let products = data.products;
 let theme = "light";
+
+// - Get info from local storage
+const getInfoFromLocalStorage = (key, defaultValue) => {
+   const localInfo = JSON.parse(localStorage.getItem(key));
+
+   if (localInfo !== null) {
+      return localInfo;
+   }
+
+   return defaultValue;
+};
 
 // - Get info form localstorage
 usersToLocalStorage = getInfoFromLocalStorage("Users", usersToLocalStorage);
@@ -98,25 +109,15 @@ const paginationElem = document.querySelector(".pagination");
 const toggleThemeBtn = document.querySelector(".theme-button");
 
 // - Functions
-function toggleSidebarWidth() {
+const toggleSidebarWidth = () => {
    sidebar.classList.toggle("open");
-}
+};
 
-function saveInfoInLocalStorage(key, value) {
+const saveInfoInLocalStorage = (key, value) => {
    localStorage.setItem(key, JSON.stringify(value));
-}
+};
 
-function getInfoFromLocalStorage(key, defaultValue) {
-   const localInfo = JSON.parse(localStorage.getItem(key));
-
-   if (localInfo !== null) {
-      return localInfo;
-   }
-
-   return defaultValue;
-}
-
-function showLastUsers() {
+const showLastUsers = () => {
    lastUsersContainer.innerHTML = `
    <i class="ui-border top indigo"></i>
    <div class="section-header">
@@ -129,7 +130,7 @@ function showLastUsers() {
       </a>
    </div>
    `;
-   lastUsers.forEach(function (user) {
+   lastUsers.forEach((user) => {
       lastUsersContainer.insertAdjacentHTML(
          "beforeend",
          `
@@ -147,11 +148,11 @@ function showLastUsers() {
          `,
       );
    });
-}
+};
 
-function showProducts(products, container) {
+const showProducts = (products, container) => {
    container.innerHTML = "";
-   products.forEach(function (product) {
+   products.forEach((product) => {
       container.insertAdjacentHTML(
          "beforeend",
          `
@@ -173,11 +174,11 @@ function showProducts(products, container) {
          `,
       );
    });
-}
+};
 
-function showUsers() {
+const showUsers = () => {
    slicedUsersContainer.innerHTML = "";
-   slicedUsers.forEach(function (user) {
+   slicedUsers.forEach((user) => {
       slicedUsersContainer.insertAdjacentHTML(
          "beforeend",
          `
@@ -200,23 +201,23 @@ function showUsers() {
          `,
       );
    });
-}
+};
 
-function countItemsNumbers(countElems, items) {
-   countElems.forEach(function (countElem) {
+const countItemsNumbers = (countElems, items) => {
+   countElems.forEach((countElem) => {
       countElem.textContent = items.length;
    });
-}
+};
 
-function showModal() {
+const showModal = () => {
    modalScreen.classList.remove("hidden");
-}
+};
 
-function hideModal() {
+const hideModal = () => {
    modalScreen.classList.add("hidden");
-}
+};
 
-function setupModal(operation, itemId) {
+const setupModal = (operation, itemId) => {
    if (operation === "edit-product") {
       modal.innerHTML = `
       <header class="modal-header">
@@ -236,9 +237,7 @@ function setupModal(operation, itemId) {
       </footer>
       `;
 
-      selectedProductObj = products.find(function (product) {
-         return product.id === itemId;
-      });
+      selectedProductObj = products.find((product) => product.id === itemId);
 
       if (!selectedProductObj) {
          return;
@@ -272,9 +271,7 @@ function setupModal(operation, itemId) {
       </footer>
     `;
 
-      selectedUserObj = usersToLocalStorage.find(function (user) {
-         return user.id === itemId;
-      });
+      selectedUserObj = usersToLocalStorage.find((user) => user.id === itemId);
 
       if (!selectedUserObj) {
          return;
@@ -363,9 +360,9 @@ function setupModal(operation, itemId) {
       return;
    }
    showModal();
-}
+};
 
-function editItem(items) {
+const editItem = (items) => {
    if (items === "Products") {
       if (!selectedProductObj) {
          showToast("ویرایش", "failed");
@@ -421,12 +418,10 @@ function editItem(items) {
    } else {
       return;
    }
-}
+};
 
-function removeItem(itemId, items) {
-   const selectedItemIndex = items.findIndex(function (item) {
-      return item.id === itemId;
-   });
+const removeItem = (itemId, items) => {
+   const selectedItemIndex = items.findIndex((item) => item.id === itemId);
 
    if (selectedItemIndex === -1) {
       showToast("حذف", "failed");
@@ -465,9 +460,9 @@ function removeItem(itemId, items) {
 
    hideModal();
    showToast("حذف", "success");
-}
+};
 
-function createItem(type) {
+const createItem = (type) => {
    if (type === "Products") {
       const productTitleInput = document.querySelector("#product-title");
       const productPriceInput = document.querySelector("#product-price");
@@ -541,9 +536,9 @@ function createItem(type) {
       hideModal();
       showToast("افزودن", "success");
    }
-}
+};
 
-function showToast(action, condition) {
+const showToast = (action, condition) => {
    clearInterval(toastInterval);
 
    const message = condition === "success" ? "با موفقیت انجام شد" : "با شکست مواجه شد";
@@ -561,7 +556,7 @@ function showToast(action, condition) {
 
    const processElem = document.querySelector(".process");
    let counter = 0;
-   toastInterval = setInterval(function () {
+   toastInterval = setInterval(() => {
       counter++;
 
       processElem.style.width = `${counter}%`;
@@ -571,22 +566,22 @@ function showToast(action, condition) {
          hideToast();
       }
    }, 60);
-}
+};
 
-function hideToast() {
+const hideToast = () => {
    toast.classList.add("hidden");
-}
+};
 
-function makePagintion(items) {
+const makePagintion = (items) => {
    const totalPages = Math.ceil(items.length / itemsPerPageNumber);
 
    paginationElem.innerHTML = "";
    for (let i = 1; i <= totalPages; i++) {
       paginationElem.innerHTML += `<span tabindex="1" class="page ${i === page ? "active" : ""}" onclick="changePage(${i})" >${i}</span>`;
    }
-}
+};
 
-function changePage(itemId) {
+const changePage = (itemId) => {
    page = itemId;
    updatePaginationInfo();
 
@@ -599,22 +594,22 @@ function changePage(itemId) {
       showUsers();
       makePagintion(usersToLocalStorage);
    }
-}
+};
 
-function updatePaginationInfo() {
+const updatePaginationInfo = () => {
    firstIndex = (page - 1) * itemsPerPageNumber;
    lastIndex = firstIndex + itemsPerPageNumber;
    slicedProducts = products.slice(firstIndex, lastIndex);
    slicedUsers = usersToLocalStorage.slice(firstIndex, lastIndex);
-}
+};
 
-function themeHandler() {
+const themeHandler = () => {
    theme = theme === "light" ? "dark" : "light";
 
    document.documentElement.classList.toggle("dark", theme === "dark");
 
    saveInfoInLocalStorage("Theme", theme);
-}
+};
 
 // - Events
 if (toggleSidebarBtn) {
@@ -644,13 +639,13 @@ if (slicedUsersContainer) {
 }
 
 if (createProductBtn) {
-   createProductBtn.addEventListener("click", function () {
+   createProductBtn.addEventListener("click", () => {
       setupModal("create-product");
    });
 }
 
 if (createUsertBtn) {
-   createUsertBtn.addEventListener("click", function () {
+   createUsertBtn.addEventListener("click", () => {
       setupModal("create-user");
    });
 }
@@ -658,3 +653,7 @@ if (createUsertBtn) {
 if (toggleThemeBtn) {
    toggleThemeBtn.addEventListener("click", themeHandler);
 }
+
+saveInfoInLocalStorage("Products", products);
+saveInfoInLocalStorage("Users", usersToLocalStorage);
+saveInfoInLocalStorage("Theme", theme);
